@@ -1,8 +1,5 @@
 #!/bin/bash
 # Uso: chmod +x ordenar_descargas.sh && ./ordenar_descargas.sh
-# Opciones:
-#   -y  : no preguntar, sobrescribir siempre
-#   -n  : no preguntar, nunca sobrescribir (los duplicados se renombran)
 
 DIR="/home/Descargas"
 SOBRESCRIBIR=""
@@ -14,7 +11,6 @@ while getopts "yn" opt; do
 done
 shift $((OPTIND - 1))
 
-# Función para mover archivos gestionando duplicados
 mover() {
     local origen="$1" destino="$2"
 
@@ -37,12 +33,11 @@ mover() {
             esac
     esac
 
-    # Renombrar añadiendo un número: foto.jpg -> foto.1.jpg
     local base nombre ext i=1
     base="$(basename "$origen")"
     nombre="${base%.*}"
     ext="${base##*.}"
-    if [[ "$nombre" == "$ext" ]]; then   # el archivo no tenía extensión
+    if [[ "$nombre" == "$ext" ]]; then   
         nombre="$base"; ext=""
     fi
     while [[ -e "$destino/$nombre.$i.$ext" ]]; do
@@ -83,4 +78,4 @@ for f in *.*; do
     esac
 done
 
-echo "✅ Directorio organizado."
+echo "Directorio organizado."
